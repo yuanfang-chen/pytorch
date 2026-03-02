@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/vscode/devcontainers/base:ubuntu-22.04
+FROM mcr.microsoft.com/devcontainers/base:ubuntu24.04
 
 # Tools needed for development
 RUN apt-get -y update && \
@@ -17,11 +17,6 @@ RUN apt-get -y update && \
 RUN apt-get install --no-install-recommends -y lsb-release wget software-properties-common gnupg && \
     sudo apt-get clean -y
 
-# Create Python virtual environment
-# RUN python3 -m venv /opt/venv
-# ENV PATH="/opt/venv/bin:$PATH"
-RUN pip3 install --upgrade pip
-
 # Install CLANG if version is specified
 ARG CLANG_VERSION
 RUN if [ -n "$CLANG_VERSION" ]; then \
@@ -34,18 +29,6 @@ RUN if [ -n "$CLANG_VERSION" ]; then \
     apt-get clean -y; \
     fi
 
-
-# Install CUDA if version is specified
-ARG CUDA_VERSION
-RUN if [ -n "$CUDA_VERSION" ]; then \
-    CUDA_REPO_VERSION=$(echo ${CUDA_VERSION} | sed 's/\./\-/g'); \
-    wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.0-1_all.deb && \
-    dpkg -i cuda-keyring_1.0-1_all.deb && \
-    apt-get install --no-install-recommends -y cuda-toolkit-${CUDA_VERSION} && \
-    apt-get clean -y; \
-    fi
-
 # Set PATH for CUDA
 ENV PATH="/usr/local/cuda/bin:${PATH}"
-ENV LD_LIBRARY_PATH="/usr/local/cuda/lib64:${LD_LIBRARY_PATH}"
-ENV PIP_BREAK_SYSTEM_PACKAGES=1
+ENV LD_LIBRARY_PATH="/usr/local/cuda/lib64"
