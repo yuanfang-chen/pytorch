@@ -11,6 +11,8 @@ RUN apt-get -y update && \
     python3-pip \
     python3-dev \
     python3-venv \
+    ccache \
+    sccache \
     libopenblas-dev
 
 # Tools needed for llvm
@@ -22,11 +24,9 @@ ARG CLANG_VERSION
 RUN if [ -n "$CLANG_VERSION" ]; then \
     wget https://apt.llvm.org/llvm.sh; \
     chmod +x llvm.sh; \
-    ./llvm.sh "${CLANG_VERSION}"; \
-    echo 'export CC=clang' >> ~/.bashrc; \
-    echo 'export CXX=clang++' >> ~/.bashrc; \
-    apt-get install --no-install-recommends -y clang libomp-dev && \
+    ./llvm.sh "${CLANG_VERSION}" all; \
     apt-get clean -y; \
+    apt autoremove -y; \
     fi
 
 # Set PATH for CUDA

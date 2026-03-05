@@ -8,8 +8,7 @@
     "args": {
       "USERNAME": "vscode",
       "BUILDKIT_INLINE_CACHE": "0",
-      "CUDA_VERSION": "12.8.0",
-      "CLANG_VERSION": ""
+      "CLANG_VERSION": "21"
     }
   },
   "runArgs": ["--runtime", "nvidia", "--gpus", "all"],
@@ -31,7 +30,11 @@
     "vscode": {
       "extensions": [
         "streetsidesoftware.code-spell-checker",
-        "ms-python.python"
+        "ms-python.python",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cmake-tools",
+        "Anthropic.claude-code",
+        "charliermarsh.ruff"
       ]
     }
   },
@@ -56,6 +59,7 @@
   "remoteUser": "root",
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/opt/venv/bin",
-    "LDFLAGS": "-L/usr/local/cuda/lib64/ ${containerEnv:LDFLAGS}"
+    "LDFLAGS": "-L/usr/local/cuda/lib64/ ${containerEnv:LDFLAGS}",
+    "CCACHE_MAXSIZE": "25Gi" // <‑‑ set a max cache size for ccache, otherwise it will grow indefinitely and consume all disk space
   }
 }
