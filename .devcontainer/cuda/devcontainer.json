@@ -6,17 +6,20 @@
     "context": "./",
     "dockerfile": "../Dockerfile",
     "args": {
-      "USERNAME": "vscode",
-      "BUILDKIT_INLINE_CACHE": "0",
       "CLANG_VERSION": "21"
     }
   },
   "runArgs": ["--runtime", "nvidia", "--gpus", "all"],
+  "mounts": [
+    "source=claude-config-${devcontainerId},target=/root/.claude,type=volume"
+  ],
   // Mount the full repo only after the container starts
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/pytorch,type=bind,consistency=cached",
   "workspaceFolder": "/workspace/pytorch",
   "containerEnv": {
-    "PIP_USER": "0" // <‑‑ disable implicit --user
+    "PIP_USER": "0", // <‑‑ disable implicit --user
+    "RUSTUP_UPDATE_ROOT": "https://mirror.nju.edu.cn/rustup/rustup",
+    "RUSTUP_DIST_SERVER": "https://mirror.nju.edu.cn/rustup"
   },
 // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [],
@@ -45,7 +48,7 @@
 
   // Features to add to the dev container. More info: https://containers.dev/features.
   "features": {
-    // This is needed for lintrunner
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
     "ghcr.io/devcontainers/features/rust:1" : {},
     "ghcr.io/devcontainers/features/nvidia-cuda:3.0.0": {
       "cudaVersion": "13.1",
@@ -60,6 +63,9 @@
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/opt/venv/bin",
     "LDFLAGS": "-L/usr/local/cuda/lib64/ ${containerEnv:LDFLAGS}",
+    "CLAUDE_CONFIG_DIR": "/root/.claude",
+    "RUSTUP_UPDATE_ROOT": "https://mirror.nju.edu.cn/rustup/rustup",
+    "RUSTUP_DIST_SERVER": "https://mirror.nju.edu.cn/rustup",
     "CCACHE_MAXSIZE": "25Gi" // <‑‑ set a max cache size for ccache, otherwise it will grow indefinitely and consume all disk space
   }
 }
