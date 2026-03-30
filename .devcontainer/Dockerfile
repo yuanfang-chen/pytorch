@@ -64,10 +64,10 @@ RUN apt-get -y update && \
     python3-pip \
     python3-dev \
     python3-venv \
+    python3-dbg \
     ccache \
     sccache \
     gdb \
-    python3-dbg \
     libopenblas-dev
 
 # Tools needed for llvm

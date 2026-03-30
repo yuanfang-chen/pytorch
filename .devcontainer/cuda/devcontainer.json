@@ -37,7 +37,8 @@
         "llvm-vs-code-extensions.vscode-clangd",
         "ms-vscode.cmake-tools",
         "Anthropic.claude-code",
-        "charliermarsh.ruff"
+        "charliermarsh.ruff",
+        "ms-vscode.cpptools"
       ]
     }
   },
